@@ -8,6 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o adhkar-app.zip
+      - run: sed -i 's/view.setBackground(bg);/view.setShadowLayer(12, 0, 0, Color.BLACK);/' app/src/main/java/com/adhkar/unlock/DhikrService.java
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
